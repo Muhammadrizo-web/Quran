@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, ::before, ::after {
+  -webkit-text-size-adjust: 100% !important;
+  -moz-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+html, body {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+@layer base {
+  :root {
+    --bg-main: #FFFFFF;
+    --text-main: #0F172A;
+  }
+
+  .dark {
+    --bg-main: #020617;
+    --text-main: #F8FAFC;
+  }
+
+  .sepia {
+    --bg-main: #F4ECD8;
+    --text-main: #433429;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* Предотвращает автоматическое изменение размера шрифта браузером/WebView */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-[var(--bg-main)] text-[var(--text-main)] font-sans antialiased selection:bg-primary/20;
+  }
+
+  @font-face {
+    /* Amiri Quran — официальный открытый шрифт (SIL OFL), автор Khaled Hosny.
+       Файл лежит локально в /public/fonts, поэтому не зависит от сторонних
+       CDN и не "ломается" на мобильном интернете. Лицензия: /fonts/OFL.txt */
+    font-family: 'UthmanicQuran';
+    src: url('/fonts/AmiriQuran.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+  }
+}
+
+@layer components {
+  .card-premium {
+    @apply bg-white dark:bg-slate-900 sepia:bg-sepia-100 rounded-[2rem] lg:rounded-[2.5rem] border border-slate-100 dark:border-slate-800 sepia:border-sepia-200 shadow-premium dark:shadow-premium-dark transition-all;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 dark:bg-slate-800 sepia:bg-sepia-300 rounded-full hover:bg-primary/40 transition-colors;
+  }
+
+  /* Шрифт для арабского текста */
+  .font-arabic-quran {
+    font-family: 'UthmanicQuran', 'Amiri', serif;
+    line-height: 2.2;
+  }
+}
+
+input[type='range'] {
+  @apply h-2 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  @apply w-6 h-6 bg-primary rounded-full appearance-none border-4 border-white dark:border-slate-900 shadow-lg transition-transform active:scale-90;
+}
+input[type='range']::-moz-range-thumb {
+  @apply w-6 h-6 bg-primary rounded-full border-4 border-white dark:border-slate-900 shadow-lg cursor-pointer;
+}
